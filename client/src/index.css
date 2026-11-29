@@ -357,18 +357,12 @@ a {
   font-weight: 700;
 }
 
-.nav-indicator {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-  opacity: 0.75;
+.nav-icon {
+  flex: 0 0 18px;
+  opacity: 0.88;
 }
 
-.nav-link.active .nav-indicator {
-  border-color: #1c493b;
-  background: #1c493b;
+.nav-link.active .nav-icon {
   opacity: 1;
 }
 
@@ -441,11 +435,29 @@ a {
 
 .navbar-branch-info {
   display: grid;
-  gap: 3px;
+  grid-template-columns: 18px auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.navbar-branch-info .navbar-branch-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  color: var(--brand);
+}
+
+.navbar-branch-info .navbar-label,
+.navbar-branch-info strong {
+  grid-column: 2;
 }
 
 .navbar-branch-info strong {
   font-size: 13px;
+}
+
+.navbar-branch-icon {
+  flex: 0 0 17px;
+  color: var(--brand);
 }
 
 .navbar-user {
@@ -489,7 +501,11 @@ a {
 }
 
 button.navbar-logout {
+  display: inline-flex;
   min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   margin-left: 8px;
   padding: 7px 12px;
   border-color: var(--border);
