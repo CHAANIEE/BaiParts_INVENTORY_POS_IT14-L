@@ -1,4 +1,5 @@
 import { useAuth } from '../context/authcontext';
+import { LogOut, MapPin } from 'lucide-react';
 
 // Top bar: branch selector, signed-in user, and log out
 export default function Navbar() {
@@ -17,6 +18,7 @@ export default function Navbar() {
       <div className="navbar-branch">
         {user.role === 'Administrator' ? (
           <label>
+            <MapPin className="navbar-branch-icon" size={17} strokeWidth={1.8} aria-hidden="true" />
             <span className="navbar-label">Viewing branch</span>
             <select
               value={branchId ?? ''}
@@ -33,6 +35,7 @@ export default function Navbar() {
           </label>
         ) : (
           <div className="navbar-branch-info">
+            <MapPin className="navbar-branch-icon" size={17} strokeWidth={1.8} aria-hidden="true" />
             <span className="navbar-label">Your branch</span>
             <strong>{currentBranch ? currentBranch.branch_name : 'Not assigned'}</strong>
           </div>
@@ -46,6 +49,7 @@ export default function Navbar() {
           <small>{user.role}</small>
         </span>
         <button type="button" className="navbar-logout" onClick={logout}>
+          <LogOut size={15} strokeWidth={1.9} aria-hidden="true" />
           Sign out
         </button>
       </div>
