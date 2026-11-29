@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from 'chart.js';
+import { Banknote, Boxes, Receipt, TriangleAlert } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/authcontext';
 
@@ -9,10 +10,15 @@ ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 const peso = (n) =>
   `₱${Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-function Stat({ label, value }) {
+function Stat({ label, value, Icon }) {
   return (
     <div className="stat-card">
-      <span className="muted">{label}</span>
+      <div className="stat-card-top">
+        <span className="muted">{label}</span>
+        <span className="stat-icon" aria-hidden="true">
+          <Icon size={18} strokeWidth={1.8} />
+        </span>
+      </div>
       <strong>{value}</strong>
     </div>
   );
@@ -55,6 +61,11 @@ export default function Dashboard() {
   const { user, branchId } = useAuth();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const todayLabel = new Intl.DateTimeFormat('en-PH', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date());
 
   useEffect(() => {
     apiRequest('dashboard.php', { params: { branch_id: branchId } })
@@ -68,10 +79,16 @@ export default function Dashboard() {
   if (user.role === 'Sales Staff') {
     return (
       <section>
-        <h1>Dashboard</h1>
+        <div className="dashboard-heading">
+          <div>
+            <span className="dashboard-eyebrow">YOUR OVERVIEW</span>
+            <h1>Dashboard</h1>
+          </div>
+          <span className="dashboard-date">{todayLabel}</span>
+        </div>
         <div className="stat-cards">
-          <Stat label="My receipts today" value={data.my_today.receipts} />
-          <Stat label="My sales today" value={peso(data.my_today.total)} />
+          <Stat label="My receipts today" value={data.my_today.receipts} Icon={Receipt} />
+          <Stat label="My sales today" value={peso(data.my_today.total)} Icon={Banknote} />
         </div>
         <p className="muted">Use Point of Sale to record a sale.</p>
       </section>
@@ -81,7 +98,13 @@ export default function Dashboard() {
   if (user.role === 'Mechanic') {
     return (
       <section>
-        <h1>Dashboard</h1>
+        <div className="dashboard-heading">
+          <div>
+            <span className="dashboard-eyebrow">YOUR OVERVIEW</span>
+            <h1>Dashboard</h1>
+          </div>
+          <span className="dashboard-date">{todayLabel}</span>
+        </div>
         <div className="card">
           <h2>Low stock</h2>
           <LowStockTable rows={data.low_stock} />
@@ -99,13 +122,19 @@ export default function Dashboard() {
 
   return (
     <section>
-      <h1>Dashboard</h1>
+      <div className="dashboard-heading">
+        <div>
+          <span className="dashboard-eyebrow">BUSINESS OVERVIEW</span>
+          <h1>Dashboard</h1>
+        </div>
+        <span className="dashboard-date">{todayLabel}</span>
+      </div>
 
       <div className="stat-cards">
-        <Stat label="Receipts today" value={data.today.receipts} />
-        <Stat label="Sales today" value={peso(data.today.total)} />
-        <Stat label="Stock value (at cost)" value={peso(data.stock_value)} />
-        <Stat label="Low-stock items" value={data.low_stock_count} />
+        <Stat label="Receipts today" value={data.today.receipts} Icon={Receipt} />
+        <Stat label="Sales today" value={peso(data.today.total)} Icon={Banknote} />
+        <Stat label="Stock value (at cost)" value={peso(data.stock_value)} Icon={Boxes} />
+        <Stat label="Low-stock items" value={data.low_stock_count} Icon={TriangleAlert} />
       </div>
 
       <div className="two-col">
@@ -115,9 +144,16 @@ export default function Dashboard() {
             <Bar
               data={{
                 labels: days,
-                datasets: [{ label: 'Sales', data: totals, backgroundColor: '#1d4ed8' }],
+                datasets: [{ label: 'Sales', data: totals, backgroundColor: '#176b58', borderRadius: 5 }],
               }}
-              options={{ maintainAspectRatio: false, plugins: { legend: { display: false } } }}
+              options={{
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { grid: { display: false }, ticks: { color: '#71817c' } },
+                  y: { beginAtZero: true, grid: { color: '#e8efeb' }, ticks: { color: '#71817c' } },
+                },
+              }}
             />
           </div>
         </div>
