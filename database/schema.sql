@@ -141,3 +141,15 @@ CREATE TABLE activity_logs (
   FOREIGN KEY (user_id) REFERENCES users(user_id),
   INDEX idx_logs_date (created_at)
 );
+
+INSERT INTO categories (category_name) VALUES
+('Engine Parts'),
+('Brake System'),
+('Tires and Wheels'),
+('Electrical Parts'),
+('Body Parts'),
+('Transmission and Drive'),
+('Oils and Lubricants'),
+('Filters and Maintenance'),
+('Motorcycle Accessories'),
+('Suspension and Steering');
